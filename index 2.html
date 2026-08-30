@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b5cff">
+  <title>HANZGMAIL — Storan Gmail</title>
+  <meta name="description" content="HANZGMAIL - platform manajemen storan Gmail">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue:#1268ff;--blue2:#3949e8;--ink:#10213d;--muted:#66758d;
+      --bg:#eef6ff;--card:rgba(255,255,255,.82);--line:rgba(20,67,140,.12);
+      --green:#16a66a;--red:#e5394f;--orange:#e59b13;--shadow:0 18px 50px rgba(30,83,160,.14);
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);
+      background:radial-gradient(circle at 5% 0%,#dff2ff 0 18%,transparent 38%),linear-gradient(150deg,#edf8ff,#dceaff 48%,#f8fbff);
+      min-height:100vh}
+    button,input,textarea,select{font:inherit}button{cursor:pointer}
+    .app{max-width:1180px;margin:auto;padding:18px}
+    .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;margin-bottom:18px;
+      border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.74);backdrop-filter:blur(20px);border-radius:22px;box-shadow:var(--shadow)}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px}.logo{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;color:white;
+      background:linear-gradient(145deg,#16a4ff,#263ee6);box-shadow:0 10px 24px #2169ff42}
+    .brand small{display:block;color:var(--muted);font-size:10px;font-weight:600;margin-top:2px}
+    .wa{border:1px solid #d6dbe4;background:#fff;border-radius:999px;padding:11px 16px;color:#18243a;font-weight:700;text-decoration:none}
+    .hero{position:relative;overflow:hidden;border-radius:30px;padding:28px;background:linear-gradient(135deg,#078cff,#3245e8 65%,#672eea);color:white;box-shadow:0 24px 60px #2169ff38}
+    .hero:after{content:"";position:absolute;width:330px;height:330px;border-radius:50%;right:-100px;top:-150px;background:rgba(255,255,255,.11)}
+    .hero>*{position:relative;z-index:1}.eyebrow{font-size:13px;opacity:.86}.balance{font-size:43px;font-weight:800;margin:8px 0}.hero-grid{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end}
+    .pill{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:16px;padding:12px 16px;background:rgba(255,255,255,.17);color:white;font-weight:700;margin:4px}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.card{background:var(--card);border:1px solid var(--line);backdrop-filter:blur(18px);border-radius:24px;padding:20px;box-shadow:var(--shadow)}
+    .stat strong{font-size:27px;display:block;margin-top:6px}.stat span{color:var(--muted);font-size:13px}.green{color:var(--green)}.red{color:var(--red)}.orange{color:var(--orange)}.blue{color:var(--blue)}
+    .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:8px;border-radius:24px;background:rgba(255,255,255,.72);box-shadow:var(--shadow);position:sticky;bottom:12px;z-index:15}
+    .tab{border:0;background:transparent;border-radius:17px;padding:12px 8px;color:#6c7a90;font-weight:700}.tab.active{background:#e8f1ff;color:var(--blue);box-shadow:inset 0 0 0 1px #cfe1ff}
+    .page{display:none}.page.active{display:block}.section-title{display:flex;justify-content:space-between;align-items:center;margin:25px 2px 12px}.section-title h2{font-size:21px;margin:0}.muted{color:var(--muted)}
+    .notice{padding:16px;border-radius:18px;background:#fff9e9;border:1px solid #f2d37a;color:#8a5b08;margin-bottom:12px}.notice strong{display:block;margin-bottom:5px}
+    .rules{line-height:1.65}.rules ol{padding-left:21px}.rules li{margin:8px 0}
+    .form{display:grid;gap:12px}.field label{font-size:12px;font-weight:700;color:#65748b;display:block;margin:0 0 7px}.field input,.field textarea,.field select{
+      width:100%;border:1px solid #d5dfec;background:#fff;border-radius:15px;padding:13px 14px;outline:none;color:var(--ink)}
+    .field textarea{min-height:180px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#5c92ff;box-shadow:0 0 0 4px #5c92ff18}
+    .btn{border:0;border-radius:15px;padding:13px 16px;font-weight:800}.primary{background:linear-gradient(135deg,#087fff,#4548e9);color:#fff;box-shadow:0 10px 25px #2169ff30}.secondary{background:#eaf2ff;color:#1268ff}.danger{background:#ffe9ed;color:#d72d45}.success{background:#e5f8ef;color:#0b8d5b}
+    .actions{display:flex;flex-wrap:wrap;gap:9px}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+    .list{display:grid;gap:9px}.item{background:#fff;border:1px solid var(--line);border-radius:17px;padding:14px}.item-head{display:flex;justify-content:space-between;gap:10px}.badge{border-radius:999px;padding:5px 9px;font-size:11px;font-weight:800;white-space:nowrap}.badge.ok{background:#e3f8ef;color:#078758}.badge.no{background:#ffebee;color:#d92d45}.badge.wait{background:#fff4da;color:#a66b00}
+    .hidden{display:none!important}.center{text-align:center}.modal{position:fixed;inset:0;z-index:50;background:#08162c80;backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}
+    .modal-box{width:min(520px,100%);max-height:90vh;overflow:auto;background:#f7fbff;border-radius:26px;padding:22px;box-shadow:0 30px 80px #001a4540}
+    .close{float:right;border:0;background:#e8eef8;border-radius:12px;width:38px;height:38px}
+    .toast{position:fixed;right:18px;bottom:90px;z-index:70;display:none;max-width:360px;padding:13px 16px;border-radius:15px;background:#11243f;color:#fff;box-shadow:var(--shadow)}.toast.show{display:block}
+    .login-wrap{min-height:100vh;display:grid;place-items:center;padding:18px}.login-card{width:min(480px,100%);padding:28px;border-radius:30px;background:rgba(255,255,255,.88);box-shadow:var(--shadow);border:1px solid white}
+    .login-logo{width:68px;height:68px;margin:0 auto 14px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#0d8cff,#3e43e7);color:#fff;font-size:30px}
+    .login-card h1{text-align:center;margin:0 0 6px}.login-card>p{text-align:center;color:var(--muted);margin-top:0}
+    .google{background:#fff;border:1px solid #dbe2ed;color:#26364d;width:100%}.divider{display:flex;align-items:center;gap:10px;color:#8793a6;font-size:12px;margin:15px 0}.divider:before,.divider:after{content:"";height:1px;background:#dce3ee;flex:1}
+    .admin-only{display:none}.admin-only.show{display:block}.table{width:100%;overflow:auto}.table table{border-collapse:collapse;width:100%;min-width:680px;background:#fff;border-radius:16px;overflow:hidden}.table th,.table td{padding:12px;border-bottom:1px solid #edf1f6;text-align:left;font-size:13px}
+    .empty{padding:30px;text-align:center;color:var(--muted)}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero-grid{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(5,1fr)}.tab{font-size:11px;padding:11px 4px}}
+    @media(max-width:520px){.app{padding:10px}.topbar{border-radius:17px}.brand{font-size:17px}.wa{font-size:12px;padding:10px 12px}.hero{border-radius:24px;padding:22px}.balance{font-size:37px}.grid{gap:9px}.card{padding:15px;border-radius:19px}.tabs{border-radius:20px}.tab{font-size:10px}.tab:first-letter{font-size:16px}}
+  </style>
+</head>
+<body>
+
+<div id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">✉</div>
+    <h1>HANZGMAIL</h1>
+    <p>Masuk untuk mengakses dashboard storan.</p>
+    <form id="loginForm" class="form">
+      <div class="field"><label>Username / Email</label><input id="loginId" autocomplete="username" required></div>
+      <div class="field"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" required></div>
+      <button class="btn primary" type="submit">Masuk</button>
+    </form>
+    <div class="divider">atau</div>
+    <div id="googleBtn" class="google" style="min-height:44px;display:grid;place-items:center;opacity:.72;cursor:not-allowed">🔒 Login Google belum diaktifkan</div>
+    <button id="registerOpen" class="btn secondary" style="width:100%;margin-top:10px">Daftar Akun</button>
+    <p style="font-size:11px;margin-top:15px">Login admin dibuat melalui backend <b>createAdmin()</b>. Kredensial admin tidak disimpan di halaman publik.</p>
+  </div>
+</div>
+
+<div id="appView" class="hidden">
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><div class="logo">✉</div><div>HANZGMAIL<small>GMAIL STORAGE PLATFORM</small></div></div>
+      <a class="wa" href="https://whatsapp.com/channel/0029VbAhq3q3rZZesC3loR35" target="_blank" rel="noopener">💬 Saluran WA</a>
+    </header>
+
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">SALDO ANDA</div>
+          <div id="balance" class="balance">Rp0</div>
+          <div>Harga / Gmail: <b id="price">Rp4.300</b></div>
+        </div>
+        <div class="actions">
+          <button class="pill" data-tab="saldo">↓ Tarik Saldo</button>
+          <button class="pill" data-tab="riwayat">◷ Riwayat</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <div class="card stat"><span>Diterima</span><strong id="accepted" class="green">0</strong></div>
+      <div class="card stat"><span>Pending</span><strong id="pending" class="orange">0</strong></div>
+      <div class="card stat"><span>Ditolak</span><strong id="rejected" class="red">0</strong></div>
+      <div class="card stat"><span>Harga</span><strong id="priceStat" class="blue">Rp4.300</strong></div>
+    </div>
+
+    <section id="home" class="page active">
+      <div class="section-title"><h2>Dashboard</h2><span class="muted" id="welcome">User</span></div>
+      <div class="card">
+        <h3 style="margin-top:0">Status layanan</h3>
+        <p class="muted">Gunakan menu <b>Stor</b> untuk mengirim Gmail, <b>Riwayat</b> untuk memantau status, dan <b>Saldo</b> untuk pengajuan penarikan.</p>
+      </div>
+      <div class="section-title"><h2>Rules Storan</h2></div>
+      <div class="card rules">
+        <ol>
+          <li>Gmail harus Fresh (baru dibuat).</li>
+          <li>Nama Gmail harus sama persis dengan hasil Generate di website.</li>
+          <li>Tanggal lahir akun wajib 18 tahun ke atas.</li>
+          <li>Password Gmail wajib menggunakan <b>sgsg1122</b>.</li>
+          <li>Akun tidak boleh ditautkan dengan nomor pemulihan maupun Gmail pemulihan.</li>
+          <li>Sebelum melakukan storan, periksa status Gmail menggunakan layanan pemeriksaan yang Anda percayai.</li>
+          <li>Hanya kirim akun yang masih Live/Aktif.</li>
+        </ol>
+        <div class="notice"><strong>Catatan</strong>Pastikan Anda mematuhi ketentuan penyedia email dan hukum yang berlaku. Sistem ini tidak membuat akun Google secara otomatis.</div>
+      </div>
+    </section>
+
+    <section id="stor" class="page">
+      <div class="section-title"><h2>Stor Gmail</h2></div>
+      <div class="notice"><strong>⚠️ Storan</strong>Tempel satu alamat Gmail per baris. Backend akan memvalidasi duplikat, format, dan status pengajuan.</div>
+      <div class="card">
+        <div class="actions" style="margin-bottom:12px">
+          <button id="generateBtn" class="btn primary">✨ Generate Gmail</button>
+          <button id="copyGenerated" class="btn secondary">Salin Semua</button>
+        </div>
+        <div id="generatedBox" class="list" style="margin-bottom:12px"></div>
+        <div class="field"><label>Daftar Gmail</label><textarea id="gmailInput" placeholder="contoh1@gmail.com&#10;contoh2@gmail.com"></textarea></div>
+        <div class="row" style="margin-top:12px"><span class="muted">Terdeteksi: <b id="gmailCount">0</b> baris</span><button id="submitStor" class="btn primary">✈ Kirim Storan</button></div>
+      </div>
+    </section>
+
+    <section id="riwayat" class="page">
+      <div class="section-title"><h2>Riwayat Storan</h2><button id="refreshHistory" class="btn secondary">↻ Refresh</button></div>
+      <div id="historyList" class="list"></div>
+    </section>
+
+    <section id="saldo" class="page">
+      <div class="section-title"><h2>Tarik Saldo</h2></div>
+      <div class="card">
+        <p class="muted">Saldo tersedia: <b id="withdrawBalance">Rp0</b></p>
+        <form id="withdrawForm" class="form">
+          <div class="field"><label>Nominal</label>
+            <select id="withdrawAmount" required>
+              <option value="">Pilih nominal</option>
+              <option value="5000">Rp5.000</option><option value="10000">Rp10.000</option><option value="25000">Rp25.000</option>
+              <option value="50000">Rp50.000</option><option value="100000">Rp100.000</option><option value="250000">Rp250.000</option>
+              <option value="500000">Rp500.000</option><option value="750000">Rp750.000</option><option value="1000000">Rp1.000.000</option>
+            </select>
+          </div>
+          <div class="field"><label>Metode pencairan</label><select id="withdrawMethod" required>
+            <option value="">Pilih metode</option><option>BCA</option><option>BSI</option><option>DANA</option><option>GoPay</option><option>OVO</option>
+          </select></div>
+          <div class="field"><label>Nomor rekening / wallet</label><input id="withdrawAccount" required></div>
+          <button class="btn primary">Ajukan Penarikan</button>
+        </form>
+      </div>
+      <div class="notice" style="margin-top:12px"><strong>Info</strong>Tidak tersedia fitur top up saldo. Penarikan diproses sesuai verifikasi admin.</div>
+    </section>
+
+    <section id="profil" class="page">
+      <div class="section-title"><h2>Profil Saya</h2></div>
+      <div class="card">
+        <h2 id="profileName">-</h2><p id="profileEmail" class="muted">-</p>
+        <div class="list">
+          <div class="item"><small class="muted">UID</small><div id="profileUid">-</div></div>
+          <div class="item"><small class="muted">Role</small><div id="profileRole">User</div></div>
+        </div>
+        <button id="adminOpen" class="btn secondary hidden" style="width:100%;margin-top:15px">⚙ Buka Panel Admin</button>
+        <button id="logoutBtn" class="btn danger" style="width:100%;margin-top:10px">↪ Keluar dari Akun</button>
+      </div>
+    </section>
+
+    <section id="admin" class="page admin-only">
+      <div class="section-title"><h2>Admin Panel</h2><button class="btn secondary" onclick="showTab('profil')">Kembali</button></div>
+      <div class="grid">
+        <div class="card stat"><span>Saldo Admin</span><strong id="adminBalance" class="blue">Rp10.000.000</strong></div>
+        <div class="card stat"><span>Total User</span><strong id="adminUsers">0</strong></div>
+        <div class="card stat"><span>Pending Stor</span><strong id="adminPending" class="orange">0</strong></div>
+        <div class="card stat"><span>Pending Withdraw</span><strong id="adminWithdraw" class="orange">0</strong></div>
+      </div>
+      <div class="card">
+        <h3>Stok nama Gmail</h3>
+        <p class="muted">Masukkan alamat Gmail lengkap, satu per baris. Generate hanya mengambil stok yang sudah disiapkan admin; sistem tidak membuat akun Google otomatis.</p>
+        <textarea id="stockInput" placeholder="nama1&#10;nama2&#10;nama3"></textarea>
+        <button id="saveStock" class="btn primary" style="margin-top:10px">Simpan Stok</button>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3>Pengajuan Storan</h3>
+        <div id="adminSubmissions" class="list"></div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3>Pengajuan Penarikan</h3>
+        <div id="adminWithdrawals" class="list"></div>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="home">⌂<br>Beranda</button>
+      <button class="tab" data-tab="riwayat">◷<br>Riwayat</button>
+      <button class="tab" data-tab="stor">✈<br>Stor</button>
+      <button class="tab" data-tab="saldo">▣<br>Saldo</button>
+      <button class="tab" data-tab="profil">♙<br>Profil</button>
+    </nav>
+  </main>
+</div>
+
+<div id="registerModal" class="modal">
+  <div class="modal-box">
+    <button class="close" id="registerClose">×</button>
+    <h2>Daftar Akun</h2>
+    <p class="muted">Buat akun user baru.</p>
+    <form id="registerForm" class="form">
+      <div class="field"><label>Nama</label><input id="regName" required></div>
+      <div class="field"><label>Email</label><input id="regEmail" type="email" required></div>
+      <div class="field"><label>Username</label><input id="regUser" required></div>
+      <div class="field"><label>Password</label><input id="regPass" type="password" minlength="6" required></div>
+      <button class="btn primary">Daftar</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+/*
+  ==========================================================
+  HANZGMAIL FRONTEND — VERCEL
+  ==========================================================
+  Backend contract:
+    POST {action:"login", username, password}
+    POST {action:"register", name, email, username, password}
+    POST {action:"dashboard"}
+    POST {action:"generateGmail", amount}
+    POST {action:"submitStor", gmails:[...]}
+    POST {action:"history"}
+    POST {action:"withdraw", amount, method, account}
+    POST {action:"adminData"}
+    POST {action:"saveStock", stock:[...]}
+    POST {action:"adminReviewSubmission", id, status}
+    POST {action:"adminReviewWithdrawal", id, status}
+
+  API_URL sudah diarahkan ke Google Apps Script Web App HANZGMAIL.
+  Frontend ini hanya memanggil action yang benar-benar tersedia di Code.gs.
+*/
+const CONFIG = {
+  API_URL: "https://script.google.com/macros/s/AKfycbwE6WxOfCDv9ry07Q4bC458l2R1YNsqmQ1LUqZlRo8OyI8ddUd7R6wmD_hc9fmY8hpf6Q/exec",
+  PRICE_PER_GMAIL: 4300
+};
+
+function readSavedUser(){
+  try { return JSON.parse(localStorage.getItem("hzg_user") || "null"); }
+  catch(e){ localStorage.removeItem("hzg_user"); return null; }
+}
+const state = {
+  token: localStorage.getItem("hzg_token") || "",
+  user: readSavedUser(),
+  dashboard: null,
+  generated: []
+};
+
+const $ = id => document.getElementById(id);
+const money = n => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(n)||0);
+function toast(msg){ $("toast").textContent=msg; $("toast").classList.add("show"); clearTimeout(window.__t); window.__t=setTimeout(()=>$("toast").classList.remove("show"),3000); }
+function setLoggedIn(user, token){
+  state.user=user; state.token=token||"";
+  if(token) localStorage.setItem("hzg_token",token);
+  localStorage.setItem("hzg_user",JSON.stringify(user));
+  $("loginView").classList.add("hidden"); $("appView").classList.remove("hidden");
+  $("welcome").textContent=user?.name || user?.username || "User";
+  $("profileName").textContent=user?.name || user?.username || "-";
+  $("profileEmail").textContent=user?.email || "-"; $("profileUid").textContent=user?.uid || "-"; $("profileRole").textContent=user?.role || "User";
+  if((user?.role||"").toLowerCase()==="admin") {
+    $("adminOpen").classList.remove("hidden");
+  } else {
+    $("admin").classList.remove("show","active");
+    $("adminOpen").classList.add("hidden");
+  }
+  loadDashboard();
+}
+function logout(){ localStorage.removeItem("hzg_token");localStorage.removeItem("hzg_user");location.reload(); }
+
+async function api(action, payload={}){
+  if(!CONFIG.API_URL) throw new Error("API_URL belum diisi.");
+  const controller = new AbortController();
+  const timer = setTimeout(()=>controller.abort(), 20000);
+  try {
+    const res = await fetch(CONFIG.API_URL,{
+      method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({action,token:state.token,...payload}),
+      signal:controller.signal
+    });
+    const text=await res.text();
+    let data;
+    try { data=JSON.parse(text); }
+    catch(e){ throw new Error("Backend tidak mengembalikan JSON. Pastikan deployment Code.gs adalah Web App dan aksesnya Anyone."); }
+    if(!res.ok || data.ok===false) throw new Error(data.message||"Permintaan gagal.");
+    return data;
+  } catch(e){
+    if(e.name==="AbortError") throw new Error("Koneksi ke backend timeout. Coba lagi.");
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function login(e){
+  e.preventDefault();
+  try{
+    const d=await api("login",{username:$("loginId").value.trim(),password:$("loginPass").value});
+    setLoggedIn(d.user,d.token); toast("Login berhasil.");
+  }catch(err){toast(err.message)}
+}
+async function register(e){
+  e.preventDefault();
+  try{
+    const d=await api("register",{name:$("regName").value.trim(),email:$("regEmail").value.trim(),username:$("regUser").value.trim(),password:$("regPass").value});
+    $("registerModal").classList.remove("show"); $("registerForm").reset(); toast(d.message||"Akun berhasil dibuat.");
+  }catch(err){toast(err.message)}
+}
+async function loadDashboard(){
+  try{
+    const d=await api("dashboard"); state.dashboard=d;
+    $("balance").textContent=money(d.user?.balance||0);$("withdrawBalance").textContent=money(d.user?.balance||0);
+    $("accepted").textContent=d.stats?.accepted||0;$("pending").textContent=d.stats?.pending||0;$("rejected").textContent=d.stats?.rejected||0;
+    $("price").textContent=money(d.price??CONFIG.PRICE_PER_GMAIL);$("priceStat").textContent=money(d.price??CONFIG.PRICE_PER_GMAIL);
+    if((state.user?.role||"").toLowerCase()==="admin") loadAdmin();
+  }catch(err){ if(state.token) toast(err.message); }
+}
+function showTab(tab){
+  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+  const el=$(tab);
+  if(el) el.classList.add("active");
+  const isAdmin = tab === "admin" && (state.user?.role||"").toLowerCase() === "admin";
+  $("admin").classList.toggle("show", isAdmin);
+  if(tab !== "admin" && el !== $("admin")) $("admin").classList.remove("show");
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(tab==="riwayat") loadHistory();
+  if(isAdmin) loadAdmin();
+}
+async function generate(){
+  try{
+    const amount=Math.min(100,Math.max(1,Number(prompt("Jumlah nama yang dibutuhkan (1-100):","5"))||0));
+    if(!amount)return;
+    const d=await api("generateGmail",{amount}); state.generated=d.items||[];
+    $("generatedBox").innerHTML=state.generated.map(x=>`<div class="item"><div class="item-head"><b>${escapeHtml(x)}</b><button class="btn secondary" onclick="navigator.clipboard.writeText('${escapeJs(x)}')">Salin</button></div></div>`).join("")||'<div class="empty">Stok kosong.</div>';
+    $("gmailInput").value=state.generated.join("\n"); countGmails();
+  }catch(err){toast(err.message)}
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escapeJs(s){return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'")}
+function countGmails(){const arr=$("gmailInput").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);$("gmailCount").textContent=arr.length}
+async function submitStor(){
+  const gmails=[...new Set($("gmailInput").value.split(/\r?\n/).map(x=>x.trim().toLowerCase()).filter(Boolean))];
+  if(!gmails.length)return toast("Masukkan Gmail terlebih dahulu.");
+  if(gmails.length>100)return toast("Maksimal 100 Gmail per pengajuan.");
+  const invalid=gmails.filter(x=>!/^[^\s@]+@gmail\.com$/i.test(x));
+  if(invalid.length)return toast("Semua baris harus berupa alamat @gmail.com yang valid.");
+  try{const d=await api("submitStor",{gmails});toast(d.message||"Storan dikirim.");$("gmailInput").value="";countGmails();loadDashboard();}catch(err){toast(err.message)}
+}
+async function loadHistory(){
+  try{
+    const d=await api("history"); const rows=d.items||[];
+    $("historyList").innerHTML=rows.map(x=>`<div class="item"><div class="item-head"><b>${escapeHtml(x.email||"-")}</b><span class="badge ${x.status==="Diterima"?"ok":x.status==="Ditolak"?"no":"wait"}">${escapeHtml(x.status||"Pending")}</span></div><div class="muted" style="font-size:12px;margin-top:6px">${escapeHtml(x.createdAt||"")} · ${money(x.amount||0)}</div></div>`).join("")||'<div class="card empty">Belum ada riwayat.</div>';
+  }catch(err){toast(err.message)}
+}
+async function withdraw(e){
+  e.preventDefault();
+  const amount=Number($("withdrawAmount").value);
+  if(!amount)return;
+  try{
+    const d=await api("withdraw",{amount,method:$("withdrawMethod").value,account:$("withdrawAccount").value.trim()});
+    toast(d.message||"Penarikan diajukan.");$("withdrawForm").reset();loadDashboard();
+  }catch(err){toast(err.message)}
+}
+async function loadAdmin(){
+  try{
+    const d=await api("adminData");
+    $("adminBalance").textContent=money(d.adminBalance ?? 10000000);$("adminUsers").textContent=d.usersCount||0;
+    $("adminPending").textContent=d.pendingSubmissions||0;$("adminWithdraw").textContent=d.pendingWithdrawals||0;
+    $("adminSubmissions").innerHTML=(d.submissions||[]).map(x=>`<div class="item"><div class="item-head"><b>${escapeHtml(x.email)}</b><span class="badge wait">${escapeHtml(x.status)}</span></div><div class="actions" style="margin-top:9px"><button class="btn success" onclick="reviewSubmission('${escapeJs(x.id)}','Diterima')">Terima</button><button class="btn danger" onclick="reviewSubmission('${escapeJs(x.id)}','Ditolak')">Tolak</button></div></div>`).join("")||'<div class="empty">Tidak ada pengajuan.</div>';
+    $("adminWithdrawals").innerHTML=(d.withdrawals||[]).map(x=>`<div class="item"><div class="item-head"><b>${money(x.amount)}</b><span class="badge wait">${escapeHtml(x.status)}</span></div><div class="muted">${escapeHtml(x.method)} · ${escapeHtml(x.account)}</div><div class="actions" style="margin-top:9px"><button class="btn success" onclick="reviewWithdrawal('${escapeJs(x.id)}','Dibayar')">Tandai Dibayar</button><button class="btn danger" onclick="reviewWithdrawal('${escapeJs(x.id)}','Ditolak')">Tolak</button></div></div>`).join("")||'<div class="empty">Tidak ada pengajuan.</div>';
+  }catch(err){toast(err.message)}
+}
+async function saveStock(){
+  const stock=[...new Set($("stockInput").value.split(/\r?\n/).map(x=>x.trim().toLowerCase()).filter(Boolean))];
+  if(!stock.length)return toast("Masukkan stok terlebih dahulu.");
+  const invalid=stock.filter(x=>!/^[^\s@]+@gmail\.com$/i.test(x));
+  if(invalid.length)return toast("Stok harus berupa alamat @gmail.com lengkap, satu per baris.");
+  if(stock.length>1000)return toast("Maksimal 1.000 stok per penyimpanan.");
+  try{const d=await api("saveStock",{stock});toast(d.message||"Stok disimpan.");$("stockInput").value="";}catch(err){toast(err.message)}
+}
+async function reviewSubmission(id,status){try{await api("adminReviewSubmission",{id,status});toast("Status diperbarui.");loadAdmin();loadDashboard();}catch(e){toast(e.message)}}
+async function reviewWithdrawal(id,status){try{await api("adminReviewWithdrawal",{id,status});toast("Status diperbarui.");loadAdmin();loadDashboard();}catch(e){toast(e.message)}}
+
+$("loginForm").addEventListener("submit",login);
+$("registerForm").addEventListener("submit",register);
+$("registerOpen").onclick=()=>$("registerModal").classList.add("show");
+$("registerClose").onclick=()=>$("registerModal").classList.remove("show");
+$("logoutBtn").onclick=logout;
+$("generateBtn").onclick=generate;
+$("copyGenerated").onclick=()=>{if(state.generated.length)navigator.clipboard.writeText(state.generated.join("\n")).then(()=>toast("Semua nama disalin."));else toast("Belum ada hasil generate.")};
+$("gmailInput").addEventListener("input",countGmails);$("submitStor").onclick=submitStor;
+$("refreshHistory").onclick=loadHistory;$("withdrawForm").addEventListener("submit",withdraw);$("saveStock").onclick=saveStock;
+document.querySelectorAll("[data-tab]").forEach(x=>x.addEventListener("click",()=>showTab(x.dataset.tab)));
+
+window.reviewSubmission=reviewSubmission;
+window.reviewWithdrawal=reviewWithdrawal;
+
+$("adminOpen").onclick=()=>{
+  if((state.user?.role||"").toLowerCase()!=="admin") return toast("Akses admin diperlukan.");
+  showTab("admin");
+};
+
+window.addEventListener("load",()=>{
+  if(state.token&&state.user) setLoggedIn(state.user,state.token);
+});
+</script>
+</body>
+</html>
